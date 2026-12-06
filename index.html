@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Məxfilik siyasəti · Политика конфиденциальности — Scalini</title>
+<script>
+  (function () {
+    if (location.search.indexOf('choose') !== -1) return;
+    var langs = (navigator.languages || [navigator.language || '']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
+    for (var i = 0; i < langs.length; i++) {
+      if (langs[i] === 'az' || langs[i] === 'ru' || langs[i] === 'en') { location.replace(langs[i] + '.html' + location.hash); return; }
+    }
+  })();
+</script>
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#F7F2E8; color:#241F1C; font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .card { background:#FFFDF8; border:1px solid #E6DCCB; border-radius:22px; padding:32px 28px; margin:20px; max-width:420px; width:100%; text-align:center; }
+  h1 { font-family:"Playfair Display", Georgia, "Times New Roman", serif; font-weight:600; font-size:32px; margin:0; color:#1F5A36; }
+  .sub { color:#6B625A; letter-spacing:3px; text-transform:uppercase; font-size:12px; margin:2px 0 24px; }
+  a { display:block; margin:10px 0; padding:14px 18px; border-radius:26px; background:#1F5A36; color:#F7F2E8; text-decoration:none; font-weight:600; }
+  a:hover, a:focus { background:#24693F; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Scalini</h1>
+    <p class="sub">Ristorante italiano · Baku</p>
+    <a href="en.html" lang="en">Privacy Policy — English</a>
+    <a href="az.html" lang="az">Məxfilik siyasəti — Azərbaycanca</a>
+    <a href="ru.html" lang="ru">Политика конфиденциальности — Русский</a>
+  </div>
+</body>
+</html>
