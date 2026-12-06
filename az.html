@@ -56,7 +56,7 @@
 </div></header>
 <main>
   <h1>Məxfilik siyasəti</h1>
-  <p class="meta">Scalini qonaq tətbiqi və rezervasiya xidməti · Qüvvəyə minmə tarixi: <span class="ph">[6 dekabr 2026]</span> · Versiya <span class="ph">[1.0]</span></p>
+  <p class="meta">Scalini qonaq tətbiqi, Scalini Staff tətbiqi və rezervasiya xidməti · Qüvvəyə minmə tarixi: <span class="ph">[6 dekabr 2026]</span> · Versiya <span class="ph">[1.0]</span></p>
 
   <div class="card note"><strong>Qaralama.</strong> Bu siyasət hüquqşünas tərəfindən yoxlanılır. <span class="ph">[Mötərizədəki]</span> mətn dərc edilməzdən əvvəl tamamlanacaq.</div>
 
@@ -110,7 +110,7 @@
     <li><strong>Hetzner Online GmbH</strong> (Almaniya) — serverlərin hostinqi. Serverlərimiz Avropa İttifaqında (Almaniya / Finlandiya) yerləşir.</li>
     <li><strong>Cloudflare</strong> — domen adları xidməti (DNS)<span class="ph">[; trafik proksi ilə ötürülərsə — trafikin qorunması və çatdırılması]</span>.</li>
     <li><strong>Twilio Inc.</strong> (ABŞ, Twilio Verify) <em>(SMS ilə giriş aktiv olduqda)</em> — giriş kodunu göndərmək və yoxlamaq üçün telefon nömrənizi alır. Twilio onu yalnız bu məqsədlə, öz məlumatların qorunması şərtlərinə uyğun emal edir.</li>
-    <li><strong>Telegram</strong> <em>(aktiv edildikdə)</em> — rezervasiya bildirişinin surəti (restoran, vaxt, qonaqların sayı, masa, səbəb, qonağın adı, telefonu və şərhi) Scalini rəhbərliyinin qapalı Telegram çatına göndərilə bilər.</li>
+    <li><strong>Telegram</strong> (Telegram messenceri, bildiriş xidməti) <em>(aktiv edildikdə)</em> — yalnız rezervasiya bildirişlərini Scalini rəhbərliyinin qapalı çatına çatdırmaq üçün kanal kimi istifadə olunur: restoran, vaxt, qonaqların sayı, masa, səbəb, qonağın adı, telefonu və şərhi. Bildirişləri yalnız Scalini rəhbərliyi rezervasiyanı emal etmək üçün oxuyur; Telegram bu məlumatları öz məqsədləri üçün almır.</li>
     <li><strong>Google və Apple</strong> — «Google ilə davam edin» və ya «Apple ilə davam edin» seçdikdə provayder şəxsiyyətinizi təsdiqləyir və bizə hesab identifikatorunu, adınızı və e-poçtunuzu ötürür (Apple-da e-poçtu gizlədə bilərsiniz — onda biz yönləndirmə ünvanı alırıq); push bildirişlər <em>(planlaşdırılır)</em> Apple Push Notification service və Google Firebase Cloud Messaging vasitəsilə çatdırılacaq.</li>
     <li><strong>Dövlət orqanları</strong> — yalnız qanunla tələb olunduqda.</li>
   </ul>
@@ -152,13 +152,24 @@
   <h2 id="security">9. Təhlükəsizlik</h2>
   <p>Məlumatlar yalnız şifrələnmiş HTTPS bağlantısı ilə ötürülür. Giriş kodları və parollar yalnız geri qaytarılmayan hash şəklində saxlanılır; giriş açarı cihazınızın qorunan yaddaşında saxlanılır. Əməkdaşların girişi şəxsidir, rol və restoranla məhdudlaşdırılır, əməkdaşların əməliyyatları jurnala yazılır. Heç bir ötürmə və ya saxlama üsulu tam təhlükəsiz deyil, lakin biz məlumatlarınızı qorumaq üçün ağlabatan tədbirlər görürük.</p>
 
-  <h2 id="children">10. Uşaqlar</h2>
+  <h2 id="staff">10. Scalini Staff tətbiqi: işçilərin məlumatları</h2>
+  <p>Scalini Staff — Scalini restoranlarının işçiləri üçün daxili tətbiqdir. Sərbəst qeydiyyat yoxdur: hesabları restoran şəbəkəsinin sahibi yaradır və deaktiv edir.</p>
+  <ul>
+    <li><strong>İşçilər haqqında nə saxlayırıq:</strong> ad və soyad, iş e-poçtu (giriş üçün istifadə olunur), telefon nömrəsi (istəyə bağlı), rol (sahib, menecer, işçi, marketinq), işçinin çalışdığı restoranlar, parol (yalnız birtərəfli hash şəklində), son giriş vaxtı və sistemdəki əməliyyatların jurnalı (məsələn, rezervasiyanın təsdiqi, ziyarətin qeydiyyatı, hədiyyənin verilməsi, menyunun və ya zalın redaktəsi) vaxt və restoranla birlikdə. Server jurnalları sorğuları qonaqlarda olduğu kimi qeyd edir.</li>
+    <li><strong>Nə üçün:</strong> işçiyə roluna uyğun olaraq öz restoranlarının rezervasiyalarına və qonaqlarına giriş vermək; xidmətin təhlükəsizliyini təmin etmək və hər dəyişikliyi kimin etdiyini bilmək (məsələn, qonaq endirimə etiraz etdikdə). Əsas: Scalini ilə əmək və ya xidmət müqaviləsi və Scalini-nin təhlükəsizlik və hesabatlılıqda qanuni maraqları.</li>
+    <li><strong>Kamera:</strong> tətbiq kameradan yalnız qonağın loyallıq kartının QR kodunu skan etmək üçün istifadə edir. Təsvir cihazda emal olunur, serverə yalnız kod göndərilir. Skaner komponenti (Google ML Kit) Google-a cihaz və tətbiq haqqında texniki diaqnostika məlumatları göndərə bilər, təsvirlər olmadan.</li>
+    <li><strong>Kim görür:</strong> şəbəkənin sahibi və menecerləri (öz restoranlarının işçilərinin adları və əməliyyatları), emalçı kimi CaspianStack və hostinq provayderi (bax: bölmə 4). İşçilərin məlumatları satılmır və reklamçılara verilmir.</li>
+    <li><strong>Nə qədər saxlanılır:</strong> işçi Scalini ilə işlədiyi müddətdə. Deaktiv edildikdən sonra hesabla daxil olmaq mümkün deyil; ad və əməliyyatlar jurnalı təhlükəsizlik və uçot üçün <span class="ph">[3 ilədək]</span> saxlanılır, sonra silinir və ya şəxsiyyətsizləşdirilir.</li>
+    <li><strong>Hüquqlarınız:</strong> işçilərin 7-ci bölmədə təsvir olunan hüquqları var. Məlumatlarınızın surətini almaq, düzəltmək və ya silmək üçün şəbəkənin sahibinə müraciət edin və ya <a href="mailto:privacy@scalini.az"><span class="ph">[privacy@scalini.az]</span></a> ünvanına yazın.</li>
+  </ul>
+
+  <h2 id="children">11. Uşaqlar</h2>
   <p>Tətbiq <span class="ph">[18]</span> yaşından kiçik uşaqlar üçün nəzərdə tutulmayıb. Biz bilərəkdən uşaqların məlumatlarını toplamırıq. Uşağın hesab yaratdığını düşünürsünüzsə, bizimlə əlaqə saxlayın və biz onu siləcəyik.</p>
 
-  <h2 id="changes">11. Siyasətdə dəyişikliklər</h2>
+  <h2 id="changes">12. Siyasətdə dəyişikliklər</h2>
   <p>Tətbiq və ya qanunvericilik dəyişdikdə bu siyasəti yeniləyə bilərik. Aktual versiya həmişə bu ünvanda mövcuddur, qüvvəyə minmə tarixi yuxarıda göstərilib. Əhəmiyyətli dəyişikliklər barədə Tətbiqdə məlumat verəcəyik və lazım olduqda yenidən razılığınızı istəyəcəyik.</p>
 
-  <h2 id="contact">12. Əlaqə</h2>
+  <h2 id="contact">13. Əlaqə</h2>
   <p><span class="ph">[Scalini-nin hüquqi adı]</span>, <span class="ph">[ünvan]</span>, Bakı, Azərbaycan<br>
   E-poçt: <a href="mailto:privacy@scalini.az"><span class="ph">[privacy@scalini.az]</span></a> · Telefon: <span class="ph">[+994 …]</span></p>
 </main>
